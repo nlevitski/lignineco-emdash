@@ -13,7 +13,8 @@ FROM production-deps AS runtime
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
 COPY --from=build /app/dist ./dist
+COPY scripts/emdash-smtp.mjs ./scripts/emdash-smtp.mjs
 RUN mkdir data uploads && chown node:node data uploads
 USER node
 EXPOSE 4321
-CMD ["node","dist/server/entry.mjs"]
+CMD ["node","--import","./scripts/emdash-smtp.mjs","dist/server/entry.mjs"]

@@ -7,9 +7,9 @@
     "node": ">=24.18.0 <25"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node --env-file-if-exists=.env --import ./scripts/emdash-smtp.mjs ./node_modules/astro/bin/astro.mjs dev",
     "build": "astro build",
-    "start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "start": "node --env-file-if-exists=.env --import ./scripts/emdash-smtp.mjs dist/server/entry.mjs",
     "check": "astro check",
     "import:strapi": "node scripts/import-strapi.mjs",
     "emdash": "emdash",
