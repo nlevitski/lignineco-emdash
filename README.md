@@ -46,11 +46,11 @@ pnpm start
 
 ## Заявки
 
-POST /api/form принимает JSON с полями email, name, phone и message. По умолчанию CONTACT_ENABLED=false, корректная заявка возвращает 503 и никуда не уходит. Для включения укажите CONTACT_ENABLED=true и настройте SMTP или Telegram по .env.example. Успех требует доставки хотя бы по одному каналу. Данные заявок в SQLite не хранятся. Перед рабочим запуском проверьте адресатов и доставку на тестовые реквизиты.
+POST /api/form принимает JSON с полями email, name, phone и message. По умолчанию CONTACT_ENABLED=false, корректная заявка возвращает 503 и никуда не уходит. Для включения укажите CONTACT_ENABLED=true и настройте SMTP или Telegram по .env.example. Получателей через запятую задают SMTP_TARGET_EMAIL_EN для lignineco.com и SMTP_TARGET_EMAIL_PL для lignina.pl. Если список пуст, почта для этого домена отключена. Успех требует доставки хотя бы по одному каналу. Данные заявок в SQLite не хранятся. Перед рабочим запуском проверьте адресатов и доставку на тестовые реквизиты.
 
 ## Системные письма EmDash
 
-При запуске через Docker, pnpm dev или pnpm start EmDash использует SMTP_HOST, SMTP_PORT (по умолчанию 465), SMTP_USER, SMTP_API_KEY и SMTP_FROM_EMAIL из окружения. Вводить пароль повторно в админке не нужно. CONTACT_ENABLED и SMTP_TARGET_EMAIL относятся только к заявкам. При заполненных настройках SMTP админка может отправлять письма и в локальной разработке.
+При запуске через Docker, pnpm dev или pnpm start EmDash использует SMTP_HOST, SMTP_PORT (по умолчанию 465), SMTP_USER, SMTP_API_KEY и SMTP_FROM_EMAIL из окружения. Вводить пароль повторно в админке не нужно. CONTACT_ENABLED, SMTP_TARGET_EMAIL_EN и SMTP_TARGET_EMAIL_PL относятся только к заявкам. При заполненных настройках SMTP админка может отправлять письма и в локальной разработке.
 
 Для отдельного почтового сервера EmDash задайте EMAIL_SMTP_HOST, EMAIL_SMTP_PORT, EMAIL_SMTP_USER, EMAIL_SMTP_PASS и EMAIL_SMTP_FROM_EMAIL. Если задан хотя бы один параметр подключения EMAIL_SMTP_*, общие учётные данные не подставляются.
 

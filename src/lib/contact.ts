@@ -17,18 +17,20 @@ export function validate(input: Record<string, unknown>) {
   else if (message.length < 5 || message.length > 1000) errors.message = 'messageLength'
   return { errors, data: { name, email, phone, message } }
 }
-export async function notify(data: ReturnType<typeof validate>['data'], site: string) {
+export function contactRecipients(locale: 'en' | 'pl', env: NodeJS.ProcessEnv) {
+  return locale === 'pl' ? env.SMTP_TARGET_EMAIL_PL : env.SMTP_TARGET_EMAIL_EN
+}
+export async function notify(
+  data: ReturnType<typeof validate>['data'],
+  site: string,
+  locale: 'en' | 'pl',
+) {
   const env = process.env
   if (env.CONTACT_ENABLED !== 'true') return false
+  const recipients = contactRecipients(locale, env)
   const text = [site, data.name, data.phone, data.email, '', data.message].join('\n')
   const jobs: Promise<unknown>[] = []
-  if (
-    env.SMTP_HOST &&
-    env.SMTP_USER &&
-    env.SMTP_API_KEY &&
-    env.SMTP_FROM_EMAIL &&
-    env.SMTP_TARGET_EMAIL
-  ) {
+  if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_API_KEY && env.SMTP_FROM_EMAIL && recipients) {
     const port = Number(env.SMTP_PORT || 465)
     const transport = createTransport({
       host: env.SMTP_HOST,
@@ -42,7 +44,7 @@ export async function notify(data: ReturnType<typeof validate>['data'], site: st
     jobs.push(
       transport.sendMail({
         from: env.SMTP_FROM_EMAIL,
-        to: env.SMTP_TARGET_EMAIL,
+        to: recipients,
         subject: 'Lignin Eco · ' + site,
         replyTo: data.email,
         text,

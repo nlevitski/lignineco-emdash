@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { existsSync, readFileSync } from 'node:fs'
 import { portable } from '../scripts/portable.mjs'
-import { validate } from '../src/lib/contact.ts'
+import { validate, contactRecipients } from '../src/lib/contact.ts'
 test('Form accepts Polish names and normalizes international numbers', () => {
   const v = validate({
     email: 'eco@example.org',
@@ -89,3 +89,15 @@ test(
     }
   },
 )
+
+test('Contact recipients are isolated by site even with a legacy shared target', () => {
+  const env = {
+    SMTP_TARGET_EMAIL: 'legacy@example.org',
+    SMTP_TARGET_EMAIL_EN: 'a@example.org',
+    SMTP_TARGET_EMAIL_PL: 'a@example.org,b@example.org',
+  }
+  assert.equal(contactRecipients('en', env), 'a@example.org')
+  assert.equal(contactRecipients('pl', env), 'a@example.org,b@example.org')
+  delete env.SMTP_TARGET_EMAIL_EN
+  assert.equal(contactRecipients('en', env), undefined)
+})

@@ -26,6 +26,7 @@ export const POST: APIRoute = async ({ request, url, clientAddress }) => {
   const times = (limits.get(clientAddress) ?? []).filter((n) => n > now - 60000)
   if (times.length >= 4) return respond(429, {})
   limits.set(clientAddress, [...times, now])
-  const success = await notify(data, origins[lang(url)])
+  const locale = lang(url)
+  const success = await notify(data, origins[locale], locale)
   return respond(success ? 200 : 503, { success })
 }
