@@ -10,6 +10,7 @@ phase=$3
 [[ "$dir" == */lignineco-emdash && ! -L "$dir" ]]
 [[ $(id -u) == 1000 ]] || { echo 'Bind mounts require the node container UID (1000)' >&2; exit 1; }
 docker compose version >/dev/null
+docker network inspect lignin >/dev/null
 mkdir -p -- "$dir"
 cd "$dir"
 exec 9<.
@@ -53,7 +54,9 @@ if [[ "$state" == initialize ]]; then
   [[ -s .incoming/initial.tar.gz ]]
   if [[ ! -e .env ]]; then
     {
-      echo 'EMDASH_SITE_URL=http://localhost:14321'
+      echo 'EMDASH_SITE_URL=https://lignineco.com'
+      printf 'EMDASH_SETUP_PASSWORD='
+      openssl rand -hex 24
       printf 'EMDASH_ENCRYPTION_KEY=emdash_enc_v1_'
       openssl rand -base64 32 | tr '+/' '-_' | tr -d '='
       echo 'ENABLE_INDEXING=false'
