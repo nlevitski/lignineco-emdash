@@ -1,4 +1,4 @@
-import { defineConfig, memoryCache } from 'astro/config'
+import { defineConfig, memoryCache, sessionDrivers } from 'astro/config'
 import node from '@astrojs/node'
 import react from '@astrojs/react'
 import UnoCSS from 'unocss/astro'
@@ -26,6 +26,8 @@ export default defineConfig({
   site: 'https://lignineco.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  // The runtime user can write to the persistent data mount, not node_modules.
+  session: { driver: sessionDrivers.fsLite({ base: 'data/sessions' }) },
   server: { host: '127.0.0.1', port: 4321 },
   security: {
     allowedDomains: [

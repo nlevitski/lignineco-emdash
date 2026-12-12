@@ -82,6 +82,15 @@ else
     ' "/backups/$stamp.db"
 fi
 grep -q '^EMDASH_ENCRYPTION_KEY=.' .env
+# Exercise the bind mount as the image user before replacing the running container.
+docker run --rm --network none -v "$PWD/data:/app/data" "$image" sh -ec '
+  umask 077
+  mkdir -p data/sessions
+  probe=$(mktemp data/sessions/.write-check.XXXXXX)
+  printf ok > "$probe"
+  test "$(cat "$probe")" = ok
+  unlink "$probe"
+'
 printf 'RELEASE=%s\n' "$sha" >.incoming/release
 docker compose --project-directory "$PWD" --env-file .incoming/release -f .incoming/compose.yaml config -q
 if [[ -f .release ]]; then
