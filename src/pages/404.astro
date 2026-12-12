@@ -1,0 +1,35 @@
+---
+import Head from '../components/Head.astro'
+import { page } from '../lib/content'
+import { lang } from '../lib/sites'
+import '../styles/globals.css'
+import b from '../styles/button.module.scss'
+import s from '../styles/not-found.module.css'
+const locale = lang(Astro.url)
+const { data } = await page('missing', locale)
+Astro.response.status = 404
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <Head data={data} />
+  </head>
+  <body>
+    <main class:list={[s.container, 'min-h-screen']}>
+      <div class={s.notFound}>
+        <h1 class={s.notFoundTitle}>
+          <span>404</span>
+          <br />
+          {data.title}
+        </h1>
+        <p class={s.notFoundText}>{data.description}</p>
+        <div class={s.notFoundButtonWrapper}>
+          <a href="/" class:list={[b.button, b.button_primary]}>
+            {data.button}
+          </a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

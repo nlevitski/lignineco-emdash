@@ -1,0 +1,206 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: -72px;
+  padding: 60px 0 0;
+  height: 100vh;
+  color: var(--background);
+  background-color: rgb(100, 100, 100);
+  background-image: none;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  text-align: center;
+  will-change: background-image;
+}
+
+.title {
+  padding: 0 16px;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+  transform: translateY(-50%);
+  color: var(--foreground);
+  // letter-spacing: -0.5px;
+  text-transform: uppercase;
+  transition: 300ms ease-in-out;
+}
+.heading {
+  &1 {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0;
+    color: var(--foreground);
+    letter-spacing: -0.5px;
+  }
+  &2 {
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+}
+.subtitle {
+  margin: 16px 0;
+  padding: 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  // letter-spacing: -0.5px;
+}
+
+.upper {
+  text-transform: uppercase;
+}
+
+.videoLayer {
+  display: none;
+}
+
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .container:has(.videoLayer) {
+    position: relative;
+
+    .title,
+    .subtitle {
+      position: relative;
+    }
+
+    &:has([data-hero-video-visible]) .title {
+      color: var(--background);
+    }
+  }
+
+  .videoLayer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+
+    &[data-hero-video-visible] {
+      opacity: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgb(0 0 0 / 12%), rgb(0 0 0 / 38%) 67%, rgb(0 0 0 / 29%));
+    }
+  }
+
+  .video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .videoControl {
+    position: absolute;
+    z-index: 1;
+    right: 24px;
+    bottom: 24px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 22px;
+    background: rgb(0 0 0 / 75%);
+    color: var(--background);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 481px) {
+  .title {
+    font-size: 32px;
+  }
+}
+@media (min-width: 641px) {
+  .title {
+    font-size: 46px;
+    letter-spacing: -1px;
+  }
+  .subtitle {
+    font-size: 20px;
+    letter-spacing: -1px;
+    br {
+      display: none;
+    }
+  }
+  .heading {
+    &1 {
+      font-size: 46px;
+      letter-spacing: -1px;
+    }
+    &2 {
+      font-size: 20px;
+      letter-spacing: -1px;
+      br {
+        display: none;
+      }
+    }
+  }
+  .container {
+    // margin-top: -104px;
+    margin-top: -80px;
+  }
+}
+@media (min-width: 769px) {
+  .subtitle {
+    br {
+      display: inline;
+    }
+  }
+  .heading {
+    &2 {
+      br {
+        display: inline;
+      }
+    }
+  }
+}
+@media (min-width: 961px) {
+  .container {
+    margin-top: -174px;
+  }
+  .title {
+    font-size: 68px;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+  .subtitle {
+    max-width: 960px;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+
+    // br {
+    //   display: inline;
+    // }
+  }
+  .heading {
+    &1 {
+      font-size: 60px;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    &2 {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+  }
+}

@@ -1,0 +1,231 @@
+---
+import { Logotype } from './Logotype'
+import { Telegram, Whatsapp, Instagram, Phone, Mail } from './Socials'
+import Head from './Head.astro'
+import type { PageRoute } from '../lib/pages'
+import { lang, messages, origin } from '../lib/sites'
+import { background, type layoutData } from '../lib/content'
+import '../styles/globals.css'
+import n from '../styles/menu.module.scss'
+import l from '../styles/languageSwitcher.module.scss'
+import logo from '../styles/Logo.module.scss'
+import f from '../styles/footer.module.scss'
+import q from '../styles/feedback.module.scss'
+import b from '../styles/button.module.scss'
+import social from '../styles/socials.module.scss'
+import link from '../styles/linkIcon.module.scss'
+import top from '../styles/scrollToTopButton.module.scss'
+interface Props {
+  data: Awaited<ReturnType<typeof layoutData>>
+  current: PageRoute
+}
+const {
+  data: { menu, feedback, footer },
+  current,
+} = Astro.props
+const locale = lang(Astro.url)
+const other = locale === 'en' ? 'pl' : 'en'
+const translation = current.translations.find((link) => link.locale === other)
+const t = messages[locale]
+const contact = t.feedback.form
+const links = [
+  { title: 'Telegram', href: 'https://t.me/ligninby', Icon: Telegram },
+  { title: 'WhatsApp', href: 'https://wa.me/375297290243', Icon: Whatsapp },
+  { title: 'Instagram', href: 'https://instagram.com/lignin.by?igshid=YmMyMTA2M2Y=', Icon: Instagram },
+  { title: t.footer.phonesMessengers, href: 'tel:+375297290243', Icon: Phone },
+  { title: t.footer.email, href: 'mailto:' + footer.email, Icon: Mail },
+]
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <Head data={current.data} current={current} />
+  </head>
+  <body>
+    <div class={n.navPanel}>
+      <a class={n.linkLogo} href="/" aria-label="Lignin Eco">
+        <div class={logo.logo}>
+          <Logotype />
+        </div>
+      </a>
+      <button
+        class:list={[n.burger, 'focus-ring']}
+        id="burger"
+        aria-controls="menu"
+        aria-label="Menu"
+        aria-expanded="false"
+      >
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+        >
+          <path d="M4 8H28 M4 16H28 M4 24H28" />
+        </svg>
+      </button>
+    </div>
+    <div class={n.placeholder} id="spacer" hidden></div>
+    <nav id="menu" class={n.container} data-open={n.active} data-sticky={n.container_sticky}>
+      <a href="/" class={n.innerLogo} data-top-only aria-label="Lignin Eco">
+        <div class={logo.logo}>
+          <Logotype />
+        </div>
+      </a>
+      <ul class={n.navMenu}>
+        {menu?.items.map((item) => (
+          <li class={n.navItem}>
+            <a class={n.navLink} href={item.url}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class:list={[n.navItem, l.customNavItem]} id="language">
+          <button
+            type="button"
+            class:list={[n.navLink, l.languageItem, 'plain-control focus-ring']}
+            aria-expanded="false"
+            aria-controls="locales"
+          >
+            {t.menu.language}
+          </button>
+          <div id="locales" class={l.localeList} data-open={l.active}>
+            <span class:list={[l.localeItem, l.currentLocaleItem]}>{locale}</span>
+            <a
+              class={l.localeItem}
+              hreflang={translation?.locale}
+              href={origin(Astro.url, other) + (translation?.path ?? '/')}
+            >
+              {other.toUpperCase()}
+            </a>
+          </div>
+        </li>
+      </ul>
+      <div class={n.contacts} data-top-only>
+        <a
+          class:list={[n.social, n.social_ordered]}
+          href="https://wa.me/79997181966"
+          aria-label="WhatsApp"
+        >
+          <Whatsapp />
+        </a>
+        <a class={n.social} href="https://t.me/ligninby" aria-label="Telegram">
+          <Telegram />
+        </a>
+      </div>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <section
+      id="feedback-section"
+      class={q.container}
+      style={{ '--mobile': background(feedback.mobile, 768), '--bg': background(feedback.background) }}
+    >
+      <h2 class:list={[q.title, q.upper]}>{feedback.title}</h2>
+      <form
+        id="feedback-form"
+        class={q.form}
+        aria-label={contact.ariaLabel}
+        method="post"
+        action="/api/form"
+        novalidate
+        data-messages={JSON.stringify(t.feedback)}
+      >
+        {(['email', 'phone', 'name', 'message'] as const).map((field) => (
+          <div class={field === 'message' ? q.inputTextareaWrapper : q.inputWrapper}>
+            {field === 'message' ? (
+              <textarea
+                class={q.inputTextarea}
+                rows="4"
+                name={field}
+                maxlength="1000"
+                placeholder={contact[field].placeholder}
+                aria-label={contact[field].placeholder}
+                aria-describedby={field + '-error'}
+                required
+              ></textarea>
+            ) : (
+              <input
+                class={q.inputText}
+                type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
+                name={field}
+                autocomplete={field === 'phone' ? 'tel' : field}
+                maxlength="254"
+                placeholder={contact[field].placeholder}
+                aria-label={contact[field].placeholder}
+                aria-describedby={field + '-error'}
+                required
+              />
+            )}
+            <p class={q.errorMessage} id={field + '-error'} aria-live="polite"></p>
+          </div>
+        ))}
+        <input
+          name="website"
+          type="text"
+          class="hidden"
+          tabindex="-1"
+          aria-hidden="true"
+          autocomplete="off"
+        />
+        <button
+          class:list={[b.button, b.button_tertiary, b.button_bold, 'disabled:opacity-50 focus-ring']}
+          type="submit"
+        >
+          {t.button.send}
+        </button>
+        <p role="alert"></p>
+      </form>
+      <div class={q.submitted} id="sent" hidden role="status">
+        <div class={q.statusBox}>{t.feedback.statuses.success}</div>
+      </div>
+    </section>
+    <footer id={footer.anchor} class={f.footer}>
+      <div class={f.container}>
+        <h2 class:list={[f.title, f.center]}>{footer.title}</h2>
+        <h3 class:list={[f.entity, f.center]}>{footer.entity}</h3>
+        <dl class={f.contacts}>
+          <dt>{t.footer.phonesMessengers}</dt>
+          {footer.phones?.split('\n').map((phone) => (
+            <dd>
+              <a class={f.phone} href={'tel:' + phone.replace(/\s/g, '')}>
+                {phone}
+              </a>
+            </dd>
+          ))}
+          <dt class={f.emailDt}>{t.footer.email}&nbsp;</dt>
+          <dd class={f.emailDd}>
+            <a href={'mailto:' + footer.email}>{footer.email}</a>
+          </dd>
+          {footer.country && <dd>{footer.country}</dd>}
+        </dl>
+        <a class={f.link} href="/sitemap">
+          {footer.map_label}
+        </a>
+        <div class={social.panel}>
+          {links.map(({ title, href, Icon }) => (
+            <a class={link.linkIcon} href={href} aria-label={title}>
+              <Icon />
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+    <button
+      class:list={[top.scrollTopBtn, 'focus-ring']}
+      id="up"
+      aria-label={locale === 'pl' ? 'Do góry' : 'Back to top'}
+      hidden
+    >
+      <svg width="50" height="50" fill="none">
+        <circle cx="25" cy="25" r="25" fill="white" />
+        <path d="M21 27L25.5 22L30 27" stroke="black" />
+      </svg>
+    </button>
+    <script src="../lib/browser.ts"></script>
+  </body>
+</html>

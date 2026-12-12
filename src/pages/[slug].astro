@@ -1,0 +1,42 @@
+---
+import Frame from '../components/Frame.astro'
+import { layoutData, publishedPages } from '../lib/content'
+import { pagePath } from '../lib/pages'
+import { lang } from '../lib/sites'
+
+const locale = lang(Astro.url)
+const slug = Astro.params.slug ?? ''
+const path = pagePath(slug)
+if (!path || path === '/') return Astro.rewrite('/404')
+const current = (await publishedPages(locale)).find((item) => item.path === path)
+if (!current) return Astro.rewrite('/404')
+const layout = await layoutData(locale)
+const { data } = current
+---
+
+<Frame data={layout} current={current}>
+  <article>
+    <h1>{data.title || data.seo?.title || slug}</h1>
+    {data.description && <p>{data.description}</p>}
+  </article>
+</Frame>
+
+<style>
+  article {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    font-weight: 500;
+  }
+  p {
+    margin-top: 24px;
+    white-space: pre-line;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+</style>

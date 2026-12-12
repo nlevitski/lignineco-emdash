@@ -1,0 +1,28 @@
+---
+import Frame from '../components/Frame.astro'
+import { layoutData, publishedPages } from '../lib/content'
+import { lang } from '../lib/sites'
+import s from '../styles/sitemap.module.scss'
+const locale = lang(Astro.url)
+const [layout, pages] = await Promise.all([layoutData(locale), publishedPages(locale)])
+const current = pages.find((item) => item.path === '/sitemap')
+if (!current) return Astro.rewrite('/404')
+const links = pages.filter((item) => item.indexable && item !== current)
+---
+
+<Frame data={layout} current={current}>
+  <div class={s.container}>
+    <div class={s.holder}>
+      <h1 class={s.header}>{current.data.title}</h1>
+      {links.map(({ path, data }) => {
+        const description = path === '/' ? layout.hero.subtitle : data.seo?.description
+        return (
+          <a href={path} class={s.link}>
+            <h2 class={s.title}>{data.title || data.seo?.title || data.slug}</h2>
+            {description && <p class={s.description}>{description}</p>}
+          </a>
+        )
+      })}
+    </div>
+  </div>
+</Frame>

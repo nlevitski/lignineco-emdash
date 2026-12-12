@@ -1,0 +1,364 @@
+{
+  "version": "1",
+  "defaultLocale": "en",
+  "settings": {
+    "title": "Lignin Eco"
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "description",
+          "label": "Page text / 404 message",
+          "type": "text"
+        },
+        {
+          "slug": "button",
+          "label": "404 back button",
+          "type": "string"
+        },
+        {
+          "slug": "keywords",
+          "label": "Keywords",
+          "type": "text"
+        },
+        {
+          "slug": "og_title",
+          "label": "Open Graph title",
+          "type": "string"
+        },
+        {
+          "slug": "og_description",
+          "label": "Open Graph description",
+          "type": "text"
+        },
+        {
+          "slug": "og_type",
+          "label": "Open Graph type",
+          "type": "string"
+        },
+        {
+          "slug": "robots",
+          "label": "Robots directives",
+          "type": "string"
+        },
+        {
+          "slug": "structured",
+          "label": "Custom JSON-LD",
+          "type": "json"
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions",
+        "seo"
+      ]
+    },
+    {
+      "slug": "hero",
+      "label": "Hero",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "anchor",
+          "label": "Section anchor",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "subtitle",
+          "label": "Subtitle",
+          "type": "text"
+        },
+        {
+          "slug": "background",
+          "label": "Background",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "mobile",
+          "label": "Mobile background",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "video",
+          "label": "Shared video",
+          "type": "file",
+          "translatable": false
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "articles",
+      "label": "Articles",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "position",
+          "label": "Position",
+          "type": "integer"
+        },
+        {
+          "slug": "anchor",
+          "label": "Section anchor",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "teaser",
+          "label": "Intro",
+          "type": "portableText"
+        },
+        {
+          "slug": "info",
+          "label": "Highlighted text",
+          "type": "text"
+        },
+        {
+          "slug": "body",
+          "label": "Full text",
+          "type": "portableText"
+        },
+        {
+          "slug": "cover",
+          "label": "Cover",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "background",
+          "label": "Background",
+          "type": "image",
+          "translatable": false
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "features",
+      "label": "Applications",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "anchor",
+          "label": "Section anchor",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "body",
+          "label": "Full text",
+          "type": "portableText"
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "icons",
+      "label": "Application icons",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "position",
+          "label": "Position",
+          "type": "integer"
+        },
+        {
+          "slug": "picture",
+          "label": "Icon",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "target",
+          "label": "Article anchor",
+          "type": "string"
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "about",
+      "label": "About",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "anchor",
+          "label": "Section anchor",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "body",
+          "label": "Full text",
+          "type": "portableText"
+        },
+        {
+          "slug": "background",
+          "label": "Background",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "products_title",
+          "label": "Products heading",
+          "type": "string"
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "products",
+      "label": "Products",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "position",
+          "label": "Position",
+          "type": "integer"
+        },
+        {
+          "slug": "picture",
+          "label": "Product photo",
+          "type": "image",
+          "translatable": false
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "feedback",
+      "label": "Quote form",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "background",
+          "label": "Background",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "mobile",
+          "label": "Mobile background",
+          "type": "image",
+          "translatable": false
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    },
+    {
+      "slug": "footer",
+      "label": "Contacts",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "slug": "anchor",
+          "label": "Section anchor",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "slug": "entity",
+          "label": "Company",
+          "type": "string"
+        },
+        {
+          "slug": "country",
+          "label": "Country",
+          "type": "string"
+        },
+        {
+          "slug": "phones",
+          "label": "Phones (one per line)",
+          "type": "text"
+        },
+        {
+          "slug": "map_label",
+          "label": "Sitemap link",
+          "type": "string"
+        }
+      ],
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ]
+    }
+  ]
+}

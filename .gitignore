@@ -1,0 +1,17 @@
+node_modules/
+.astro/
+dist/
+.env*
+!.env.example
+data/
+uploads/
+.DS_Store
+*.db*
+.cache/
+
+# Local screenshots and generated CMS declarations
+previews/
+emdash-env.d.ts
+backups/
+*.pem
+*.key

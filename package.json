@@ -1,0 +1,44 @@
+{
+  "name": "lignineco-emdash",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "check": "astro check",
+    "import:strapi": "node scripts/import-strapi.mjs",
+    "emdash": "emdash",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.2.0",
+    "@astrojs/react": "7.1.10",
+    "@portabletext/react": "^8.0.2",
+    "@portabletext/types": "^4.0.3",
+    "astro": "7.5.1",
+    "emdash": "1.7.1",
+    "modern-normalize": "^3.0.1",
+    "nodemailer": "^10.6.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@unocss/astro": "66.14.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.109.0",
+    "typescript": "^6.0.3",
+    "unocss": "66.14.0"
+  }
+}

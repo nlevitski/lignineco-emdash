@@ -1,0 +1,17 @@
+node_modules
+.git
+.env*
+data
+uploads
+.cache
+dist
+.astro
+.DS_Store
+previews
+
+.github
+backups
+*.db*
+*.pem
+*.key
+emdash-env.d.ts

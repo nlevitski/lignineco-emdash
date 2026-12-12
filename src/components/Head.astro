@@ -1,0 +1,74 @@
+---
+import { getSeoMeta } from 'emdash/seo'
+import { getSiteSettings } from 'emdash'
+import { lang, local, origins } from '../lib/sites'
+import type { Page } from '../lib/content'
+import type { PageRoute } from '../lib/pages'
+interface Props {
+  data: Page
+  current?: PageRoute
+}
+const { data, current } = Astro.props
+const locale = lang(Astro.url)
+const meta = getSeoMeta({ data }, { siteUrl: origins[locale], path: current?.path })
+const missing = !current
+const alternates = current?.indexable ? current.translations.filter((link) => link.indexable) : []
+const english = alternates.find((link) => link.locale === 'en')
+const indexing =
+  !local(Astro.url) && process.env.ENABLE_INDEXING === 'true' && !(await getSiteSettings()).staging
+const robots =
+  missing || !indexing ? 'noindex, nofollow' : meta.robots || data.robots || 'index, follow'
+const title = data.og_title || meta.ogTitle
+const description = data.og_description || meta.description
+const structured = data.structured ?? {
+  '@context': 'https://schema.org',
+  '@type': current?.path === '/' ? 'WebSite' : 'WebPage',
+  name: meta.title,
+  url: meta.canonical,
+  inLanguage: locale,
+}
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link
+  rel="preload"
+  href="/fonts/TildaSans-VF.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+<meta name="robots" content={robots} />
+{data.keywords && <meta name="keywords" content={data.keywords} />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-icon-180x180.png" />
+{!missing && (
+  <>
+    <link rel="canonical" href={meta.canonical} />
+    {alternates.map((link) => (
+      <link rel="alternate" hreflang={link.locale} href={origins[link.locale] + link.path} />
+    ))}
+    {english && <link rel="alternate" hreflang="x-default" href={origins.en + english.path} />}
+    <meta property="og:url" content={meta.canonical} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structured).replace(/</g, '\\u003c')}
+    />
+  </>
+)}
+<meta property="og:type" content={data.og_type || 'website'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_US'} />
+<meta name="twitter:card" content={meta.ogImage ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{meta.ogImage && (
+  <>
+    <meta property="og:image" content={meta.ogImage} />
+    <meta name="twitter:image" content={meta.ogImage} />
+  </>
+)}

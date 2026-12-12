@@ -1,0 +1,17 @@
+# Use only after handing over the domains from the old Next.js and Strapi routers.
+services:
+  site:
+    ports: !reset []
+    environment:
+      EMDASH_SITE_URL: https://lignineco.com
+    networks: [lignin]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: lignin
+      traefik.http.routers.eco-cms.rule: "Host(`lignineco.com`) || Host(`www.lignineco.com`) || Host(`lignina.pl`) || Host(`www.lignina.pl`)"
+      traefik.http.routers.eco-cms.entrypoints: websecure
+      traefik.http.routers.eco-cms.tls.certresolver: le
+      traefik.http.services.eco-cms.loadbalancer.server.port: "4321"
+networks:
+  lignin:
+    external: true
