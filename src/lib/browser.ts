@@ -1,3 +1,18 @@
+import { anchor } from './anchors'
+
+function restoreSection() {
+  const key = location.hash.slice(1)
+  if (!key || location.pathname !== '/') return
+  const id = anchor(key, document.documentElement.lang === 'pl' ? 'pl' : 'en')
+  if (id === key) return
+  const section = document.getElementById(id)
+  if (!section) return
+  history.replaceState(history.state, '', location.pathname + location.search + '#' + id)
+  section.scrollIntoView({ behavior: 'instant' })
+}
+window.addEventListener('hashchange', restoreSection)
+restoreSection()
+
 const byId = (id: string) => document.getElementById(id)!
 const nav = byId('menu'),
   burger = byId('burger'),

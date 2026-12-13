@@ -1,4 +1,5 @@
 ---
+import { menuLink } from '../lib/anchors'
 import { Logotype } from './Logotype'
 import { Telegram, Whatsapp, Instagram, Phone, Mail } from './Socials'
 import Head from './Head.astro'
@@ -78,7 +79,7 @@ const links = [
       <ul class={n.navMenu}>
         {menu?.items.map((item) => (
           <li class={n.navItem}>
-            <a class={n.navLink} href={item.url}>
+            <a class={n.navLink} href={menuLink(item.url, locale)}>
               {item.label}
             </a>
           </li>

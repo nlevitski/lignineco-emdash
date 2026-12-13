@@ -1,3 +1,4 @@
+import { cardTarget, sectionIds } from './anchors'
 import { getEmDashEntry, getEmDashCollection, getMenu } from 'emdash'
 import { getDb } from 'emdash/runtime'
 import type { PortableTextBlock } from '@portabletext/types'
@@ -111,24 +112,30 @@ async function list<T extends { position: number }>(name: string, locale: Locale
   if (result.error) throw result.error
   return result.entries.map((e) => e.data).sort((a, b) => a.position - b.position)
 }
-export async function layoutData(locale: Locale) {
+export async function layoutData(locale: Locale, assign = sectionIds(locale)) {
   const [hero, footer, feedback, menu] = await Promise.all([
     section('hero', locale),
     section('footer', locale),
     section('feedback', locale),
     getMenu('primary', { locale }),
   ])
-  return { hero, footer, feedback, menu }
+  return { hero: assign(hero), footer: assign(footer), feedback, menu }
 }
 export async function bodyData(locale: Locale) {
   const [articles, features, icons, about, products] = await Promise.all([
     list<Article>('articles', locale),
     section('features', locale),
-    list<Product>('icons', locale),
+    list<Product & { slug: string }>('icons', locale),
     section('about', locale),
     list<Product>('products', locale),
   ])
-  return { articles, features, icons, about, products }
+  return {
+    features,
+    about,
+    articles,
+    products,
+    icons: icons.map((icon) => ({ ...icon, target: cardTarget(icon.slug, icon.target, locale) })),
+  }
 }
 export function media(m?: Media) {
   const key = m?.meta?.storageKey

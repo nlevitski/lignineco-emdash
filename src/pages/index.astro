@@ -3,12 +3,20 @@ import Frame from '../components/Frame.astro'
 import { Hero, Sections } from '../components/Sections'
 import { layoutData, bodyData, publishedPages } from '../lib/content'
 import { lang } from '../lib/sites'
+import { sectionIds } from '../lib/anchors'
 const locale = lang(Astro.url)
-const [layout, sections, pages] = await Promise.all([
-  layoutData(locale),
+const assign = sectionIds(locale)
+const [layout, body, pages] = await Promise.all([
+  layoutData(locale, assign),
   bodyData(locale),
   publishedPages(locale),
 ])
+const sections = {
+  ...body,
+  features: assign(body.features),
+  about: assign(body.about),
+  articles: body.articles.map(assign),
+}
 const current = pages.find((item) => item.path === '/')
 if (!current) return Astro.rewrite('/404')
 ---

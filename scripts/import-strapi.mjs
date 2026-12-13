@@ -1,3 +1,4 @@
+import { anchor, cardTarget } from '../src/lib/anchors.ts'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, mkdtempSync } from 'node:fs'
@@ -60,7 +61,7 @@ for (const locale of ['en', 'pl']) {
           (slug === 'home' ? '/' : '/sitemap')
     seoRows.push({ slug, locale, title: s.metaTitle, description: s.metaDescription, canonical })
   }
-  const section = (x) => ({ title: x.title, anchor: x.documentId })
+  const section = (x) => ({ title: x.title, anchor: anchor(x.documentId, 'en') })
   const backgrounds = (x) => ({ background: media(x.background[0]), mobile: media(x.background[1]) })
   add('hero', 'hero', {
     ...section(hero),
@@ -84,7 +85,7 @@ for (const locale of ['en', 'pl']) {
     add('icons', f.documentId, {
       title: f.title,
       position: i + 1,
-      target: f.article?.documentId,
+      target: cardTarget(f.documentId, f.article?.documentId, locale),
       picture: media(f.image),
     }),
   )
@@ -115,7 +116,7 @@ for (const locale of ['en', 'pl']) {
     items: d['menu-links'].map((m, i) => ({
       type: 'custom',
       label: m.title,
-      url: i ? '/#' + m.targetDocumentId : '/',
+      url: i ? '/#' + anchor(m.targetDocumentId, locale) : '/',
     })),
   })
 }

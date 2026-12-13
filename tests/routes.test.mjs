@@ -44,6 +44,14 @@ test('Site on 127.0.0.1:4321', { skip: !process.env.CHECK_SERVER }, async () => 
     assert.ok(html.includes('hreflang="en" href="https://lignineco.com/"'))
     assert.ok(!html.includes('<astro-island'))
     assert.equal((html.match(/type="checkbox"/g) || []).length, 6)
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
+    assert.equal(new Set(ids).size, ids.length)
+    const expected =
+      locale === 'en'
+        ? ['lignin', 'agriculture', 'pharmaceuticals', 'oil-spill', 'fuel', 'about-us', 'contacts']
+        : ['lignina', 'rolnictwo', 'farmaceutyka', 'wycieki-ropy', 'paliwo', 'o-nas', 'kontakt']
+    for (const key of expected) assert.ok(html.includes('href="/#' + key + '"'), key)
+    assert.ok(html.includes('href="#' + expected[3] + '"'), 'oil spill card')
     for (const [, anchor] of html.matchAll(/href="\/?#([^"]+)"/g))
       assert.ok(html.includes('id="' + anchor + '"'), anchor)
     const video = html.match(/<source src="([^"]+\.mp4)"/)[1]
